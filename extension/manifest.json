@@ -1,0 +1,164 @@
+{
+  "manifest_version": 3,
+  "name": "Mo Time",
+  "short_name": "Mo Time",
+  "version": "2.1.3",
+  "description": "Block feeds on YouTube, Twitch, TikTok, Instagram, X, and Facebook while keeping Studio, upload, and posting pages open. Facebook options for Meta Ads, Marketplace, and Messenger. A small floating object over webpages grows with today's focus. Local only.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "*://*.youtube.com/*",
+    "*://youtube.com/*",
+    "*://*.twitch.tv/*",
+    "*://twitch.tv/*",
+    "*://*.tiktok.com/*",
+    "*://tiktok.com/*",
+    "*://*.instagram.com/*",
+    "*://instagram.com/*",
+    "*://*.x.com/*",
+    "*://x.com/*",
+    "*://*.twitter.com/*",
+    "*://twitter.com/*",
+    "*://*.facebook.com/*",
+    "*://facebook.com/*",
+    "*://*.messenger.com/*",
+    "*://messenger.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mo Time",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*",
+        "*://*.twitch.tv/*",
+        "*://twitch.tv/*",
+        "*://*.tiktok.com/*",
+        "*://tiktok.com/*",
+        "*://*.instagram.com/*",
+        "*://instagram.com/*",
+        "*://*.x.com/*",
+        "*://x.com/*",
+        "*://*.twitter.com/*",
+        "*://twitter.com/*",
+        "*://*.facebook.com/*",
+        "*://facebook.com/*",
+        "*://*.messenger.com/*",
+        "*://messenger.com/*"
+      ],
+      "js": [
+        "rules.js",
+        "art.js",
+        "media.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "rules.js",
+        "art.js",
+        "media.js",
+        "floater.js",
+        "checkin.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "optional_host_permissions": [
+    "*://reddit.com/*",
+    "*://*.reddit.com/*",
+    "*://discord.com/*",
+    "*://*.discord.com/*",
+    "*://facebook.com/*",
+    "*://*.facebook.com/*",
+    "*://snapchat.com/*",
+    "*://*.snapchat.com/*",
+    "*://cnn.com/*",
+    "*://*.cnn.com/*",
+    "*://nytimes.com/*",
+    "*://*.nytimes.com/*",
+    "*://foxnews.com/*",
+    "*://*.foxnews.com/*",
+    "*://bbc.com/*",
+    "*://*.bbc.com/*",
+    "*://bbc.co.uk/*",
+    "*://*.bbc.co.uk/*",
+    "*://news.google.com/*",
+    "*://*.news.google.com/*",
+    "*://washingtonpost.com/*",
+    "*://*.washingtonpost.com/*",
+    "*://espn.com/*",
+    "*://*.espn.com/*",
+    "*://sports.yahoo.com/*",
+    "*://*.sports.yahoo.com/*",
+    "*://bleacherreport.com/*",
+    "*://*.bleacherreport.com/*",
+    "*://cbssports.com/*",
+    "*://*.cbssports.com/*",
+    "*://amazon.com/*",
+    "*://*.amazon.com/*",
+    "*://ebay.com/*",
+    "*://*.ebay.com/*",
+    "*://walmart.com/*",
+    "*://*.walmart.com/*",
+    "*://target.com/*",
+    "*://*.target.com/*",
+    "*://etsy.com/*",
+    "*://*.etsy.com/*",
+    "*://netflix.com/*",
+    "*://*.netflix.com/*",
+    "*://hulu.com/*",
+    "*://*.hulu.com/*",
+    "*://disneyplus.com/*",
+    "*://*.disneyplus.com/*",
+    "*://primevideo.com/*",
+    "*://*.primevideo.com/*",
+    "*://max.com/*",
+    "*://*.max.com/*",
+    "*://hbomax.com/*",
+    "*://*.hbomax.com/*",
+    "*://roblox.com/*",
+    "*://*.roblox.com/*",
+    "*://steampowered.com/*",
+    "*://*.steampowered.com/*",
+    "*://poki.com/*",
+    "*://*.poki.com/*",
+    "*://crazygames.com/*",
+    "*://*.crazygames.com/*",
+    "*://epicgames.com/*",
+    "*://*.epicgames.com/*"
+  ]
+}

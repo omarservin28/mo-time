@@ -1,0 +1,5 @@
+dist/
+tests/output/
+.DS_Store
+.source-version.json
+campaign/

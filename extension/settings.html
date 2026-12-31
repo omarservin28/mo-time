@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mo Time Settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="settings">
+    <header class="hero">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="mtLogoG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3ee0a1"/><stop offset="1" stop-color="#e6c27a"/></linearGradient></defs><circle cx="14" cy="14" r="10" fill="none" stroke="#f5f5f7" stroke-opacity="0.92" stroke-width="1.8"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(0 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(30 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(60 14 14)"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(90 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(120 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(150 14 14)"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(180 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(210 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(240 14 14)"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(270 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(300 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(330 14 14)"/><polyline points="8.4,19.6 11.6,16.4 14.4,18 19.4,12.6" fill="none" stroke="url(#mtLogoG)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16.6,12.4 19.6,12.3 19.5,15.3" fill="none" stroke="url(#mtLogoG)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="1.35" fill="#f5f5f7"/></svg></span>
+        <span class="name">Mo Time</span>
+      </div>
+      <h1>Settings</h1>
+      <p class="muted">Blocking for creators. Everything stays on this computer.</p>
+    </header>
+
+    <section class="card group" aria-labelledby="h-mode">
+      <h2 id="h-mode">Mode</h2>
+      <div class="seg" role="group" aria-labelledby="h-mode" id="modeSeg">
+        <button data-mode="off" aria-pressed="false">Off</button>
+        <button data-mode="posting" aria-pressed="false">Posting</button>
+        <button data-mode="business" aria-pressed="false">Business</button>
+      </div>
+      <p class="small muted" id="modeDesc"></p>
+    </section>
+
+    <section class="card group" aria-labelledby="h-sites">
+      <h2 id="h-sites">Sites</h2>
+      <p class="small muted">Turn off a site to leave it unblocked.</p>
+      <div id="sites"></div>
+      <div class="fb-options" id="fbOptions">
+        <h3 class="sub-h">Facebook options</h3>
+        <div class="row">
+          <div><div class="label">Meta Ads</div><div class="hint">On by default. Keeps Ads Manager, ad tools in Meta Business Suite, and ads billing open, in Posting and Business mode.</div></div>
+          <label class="switch"><input type="checkbox" id="fbAds" aria-label="Allow Meta Ads"><span></span></label>
+        </div>
+        <div class="row">
+          <div><div class="label">Marketplace (for resellers)</div><div class="hint">Off by default. Turn on if you sell on Facebook Marketplace.</div></div>
+          <label class="switch"><input type="checkbox" id="fbMarketplace" aria-label="Marketplace (for resellers)"><span></span></label>
+        </div>
+        <div class="row" id="fbScopeRow">
+          <div class="label">Marketplace access</div>
+          <div class="seg compact" role="group" aria-label="Marketplace access" id="fbScope">
+            <button data-scope="selling" aria-pressed="false">Selling only</button>
+            <button data-scope="full" aria-pressed="false">Full Marketplace</button>
+          </div>
+        </div>
+        <p class="small muted" id="fbScopeNote">Selling only opens your listings, creating a listing, and Marketplace selling pages. Full Marketplace also opens browsing, search, and item pages.</p>
+        <div class="row">
+          <div><div class="label">Messenger (for business chats)</div><div class="hint">Off by default. Opens facebook.com/messages and messenger.com.</div></div>
+          <label class="switch"><input type="checkbox" id="fbMessenger" aria-label="Messenger (for business chats)"><span></span></label>
+        </div>
+        <p class="small muted">In Posting mode, Facebook posting, Meta Business Suite, Page management, and login stay open. When the post composer opens over the feed, the feed behind it stays hidden. The home feed, Watch, Reels, Stories, Gaming, Groups, and other people's profiles stay paused. In Business mode, Facebook stays closed except Meta Ads, Marketplace, and Messenger when turned on here.</p>
+      </div>
+    </section>
+
+    <section class="card group" aria-labelledby="h-checkin">
+      <h2 id="h-checkin">Distraction check-in</h2>
+      <div class="row">
+        <div><div class="label">Ask "Getting distracted?"</div><div class="hint">On by default. After a few minutes on a site Mo Time knows is distracting, and only when it isn't blocked, a prompt in the middle of the screen asks "Getting distracted?". It never shows on blocked pages, creator pages, posting or Ads pages, in fullscreen, or while "Hide floating object while streaming" is on.</div></div>
+        <label class="switch"><input type="checkbox" id="checkinEnabled" aria-label="Distraction check-in"><span></span></label>
+      </div>
+      <div class="row">
+        <div><div class="label">Ask after (minutes)</div><div class="hint">Continuous visible time on that site in the current tab.</div></div>
+        <div class="seg compact" role="group" aria-label="Minutes before the check-in asks" id="checkinMinutes"></div>
+      </div>
+      <p class="small muted">"Yes, block it" pauses that site for the rest of the focus session, or 30 minutes if no session is running. "No, it's work" stops asking about that site for today. "Always allow" remembers it; undo below. "Remind me later" asks again after the same number of minutes. Uses only the current tab's site and time on it, stored locally.</p>
+      <div class="row">
+        <div><div class="label">Always allowed</div><div class="hint" id="alwaysAllowList">None.</div></div>
+        <button class="btn ghost small" id="clearAlwaysAllow">Clear list</button>
+      </div>
+    </section>
+
+    <section class="card group" aria-labelledby="h-sched">
+      <h2 id="h-sched">Schedule</h2>
+      <div class="row">
+        <div><div class="label">Use a schedule</div><div class="hint">During these hours, the schedule's mode replaces the mode above.</div></div>
+        <label class="switch"><input type="checkbox" id="schedEnabled" aria-label="Use a schedule"><span></span></label>
+      </div>
+      <div id="schedBody">
+        <div class="row">
+          <div class="label">Days</div>
+          <div class="days" id="days" role="group" aria-label="Schedule days"></div>
+        </div>
+        <div class="row">
+          <div class="label">Hours</div>
+          <div class="hours"><input type="time" id="schedStart" aria-label="Schedule start"> <span class="muted">to</span> <input type="time" id="schedEnd" aria-label="Schedule end"></div>
+        </div>
+        <div class="row">
+          <div class="label">Mode during schedule</div>
+          <div class="seg compact" role="group" aria-label="Mode during schedule" id="schedMode">
+            <button data-mode="posting" aria-pressed="false">Posting</button>
+            <button data-mode="business" aria-pressed="false">Business</button>
+          </div>
+        </div>
+        <p class="small muted" id="schedNote"></p>
+      </div>
+    </section>
+
+    <section class="card group" aria-labelledby="h-focus">
+      <h2 id="h-focus">Focus sessions</h2>
+      <div class="row">
+        <div><div class="label">Lock sessions</div><div class="hint">While a locked session runs, you can't end it early or weaken blocking.</div></div>
+        <label class="switch"><input type="checkbox" id="lockSessions" aria-label="Lock sessions"><span></span></label>
+      </div>
+      <div class="row">
+        <div><div class="label">Hide floating object while streaming</div><div class="hint">Optional, off by default. A manual switch: a webpage cannot reliably tell whether OBS or another app is streaming, so turn this on yourself before you stream or record.</div></div>
+        <label class="switch"><input type="checkbox" id="hideWidget" aria-label="Hide companion while streaming"><span></span></label>
+      </div>
+      <div class="row">
+        <div><div class="label">Floating object</div><div class="hint">On by default. Shows your picked object, fixed over webpages, all the time (every website once all-websites access is allowed): with or without a focus session, in Off mode, and on blocked pages. It stays after navigation, scrolling, reloads, and browser restarts. Turn it off here or in the popup.</div></div>
+        <label class="switch"><input type="checkbox" id="floaterEnabled" aria-label="Show floating object"><span></span></label>
+      </div>
+      <div class="row" id="allSitesRow">
+        <div><div class="label">Floating object on all websites</div><div class="hint" id="allSitesHint">On by default. Mo Time's access to all websites is for the hovering object over webpages only. It stays local, nothing is recorded, and you can toggle the object off anytime with the switch above or in the Mo Time toolbar popup.</div></div>
+      </div>
+      <div class="row">
+        <div><div class="label">Hide floating object in fullscreen</div><div class="hint">Optional, off by default. Hides the object while a video or page is fullscreen.</div></div>
+        <label class="switch"><input type="checkbox" id="hideFullscreen" aria-label="Hide floating object in fullscreen"><span></span></label>
+      </div>
+      <div class="row col">
+        <div><div class="label">Companion</div><div class="hint">Grows during a focus session. Ending early stops growth and gives no reward.</div></div>
+        <div class="themes" id="themes" role="radiogroup" aria-label="Companion"></div>
+      </div>
+      <div class="row col">
+        <div><div class="label">On-screen object position</div><div class="hint">The floating object is about 72 px wide and always on over webpages. Pick a corner or the middle of an edge, or drag it anywhere. The position is remembered across pages, sessions, and browser restarts, and stays on screen when the window is resized.</div></div>
+        <div class="pos-grid" id="posGrid" role="group" aria-label="On-screen object position">
+          <button data-anchor="top-left" aria-pressed="false" aria-label="Top left corner" title="Top left corner"></button>
+          <button data-anchor="top" aria-pressed="false" aria-label="Top edge" title="Top edge"></button>
+          <button data-anchor="top-right" aria-pressed="false" aria-label="Top right corner" title="Top right corner"></button>
+          <button data-anchor="left" aria-pressed="false" aria-label="Left edge" title="Left edge"></button>
+          <span class="pos-mid" aria-hidden="true">or drag</span>
+          <button data-anchor="right" aria-pressed="false" aria-label="Right edge" title="Right edge"></button>
+          <button data-anchor="bottom-left" aria-pressed="false" aria-label="Bottom left corner" title="Bottom left corner"></button>
+          <button data-anchor="bottom" aria-pressed="false" aria-label="Bottom edge" title="Bottom edge"></button>
+          <button data-anchor="bottom-right" aria-pressed="false" aria-label="Bottom right corner" title="Bottom right corner"></button>
+        </div>
+        <p class="small muted" id="posNote"></p>
+      </div>
+      <div class="row">
+        <div><div class="label">Text under the on-screen object</div><div class="hint">Show a number, show the percentage of your daily goal, or hide the text. For the cash stack the number is today's estimated cash. For other objects it is today's finished focus minutes.</div></div>
+        <div class="seg compact" role="group" aria-label="Text under the on-screen object" id="widgetDisplaySeg">
+          <button data-display="number" aria-pressed="false">Number</button>
+          <button data-display="goal" aria-pressed="false">Goal %</button>
+          <button data-display="both" aria-pressed="false">Both</button>
+          <button data-display="time" aria-pressed="false">Focus time</button>
+          <button data-display="hidden" aria-pressed="false">Hide</button>
+        </div>
+      </div>
+      <div class="row">
+        <div><div class="label">Daily cash goal ($)</div><div class="hint">Used for the percentage when the cash stack is your object.</div></div>
+        <input type="number" id="dailyCashGoal" min="0.01" max="100000" step="1" aria-label="Daily cash goal in dollars">
+      </div>
+      <div class="row">
+        <div><div class="label">Daily focus goal (minutes)</div><div class="hint">Used for the percentage when another object is chosen.</div></div>
+        <input type="number" id="dailyFocusGoal" min="1" max="1440" step="5" aria-label="Daily focus goal in minutes">
+      </div>
+    </section>
+
+
+    <section class="card group" aria-labelledby="h-distract">
+      <h2 id="h-distract">Other distractions</h2>
+      <p class="small muted">Off by default. Turn on a category to pause those sites in Posting and Business mode. Chrome asks for permission for that category only. Turning it off removes the permission.</p>
+      <div id="distractions"></div>
+      <div class="row">
+        <div><div class="label">Daily time limit</div><div class="hint">Optional. Counts visible time on these categories on this computer, stored only here. When a category reaches the limit, it pauses until tomorrow. Counting needs permission for the categories you allow.</div></div>
+        <label class="switch"><input type="checkbox" id="capEnabled" aria-label="Daily time limit"><span></span></label>
+      </div>
+      <div class="row">
+        <div class="label">Minutes per day, per category</div>
+        <input type="number" id="capMinutes" min="5" max="240" step="5" aria-label="Daily limit in minutes">
+      </div>
+    </section>
+
+    <section class="card group" aria-labelledby="h-cash">
+      <h2 id="h-cash">Cash stack</h2>
+      <p class="small muted">An estimate, not real money. Estimated value = counted minutes ÷ 60 × your hourly value. Counted minutes are finished focus sessions plus time a blocked screen was shown outside a focus session. Time blocked during a focus session is counted once.</p>
+      <div class="row">
+        <div class="label">Your hourly value ($)</div>
+        <input type="number" id="hourlyValue" min="0" max="10000" step="1" aria-label="Hourly value in dollars">
+      </div>
+      <div class="cash-stacks" id="cashStacks"></div>
+      <p class="small muted" id="cashMilestone"></p>
+    </section>
+
+    <section class="card group" aria-labelledby="h-chat">
+      <h2 id="h-chat">Ask Mo Time</h2>
+      <p class="small muted">Say where you get distracted, in plain words. Mo Time suggests changes and explains each one. Nothing changes until you press Apply. Understood on this computer only.</p>
+      <div class="chat-row"><input type="text" id="chatInput" placeholder="e.g. Block Reddit and set business mode 9 to 5 on weekdays" aria-label="Tell Mo Time where you struggle"><button class="btn small" id="chatSend">Suggest</button></div>
+      <div id="chatProposal" class="proposal" hidden></div>
+    </section>
+
+    <section class="card group" aria-labelledby="h-audit">
+      <h2 id="h-audit">Usage summary</h2>
+      <div class="row">
+        <div><div class="label">Local usage summary</div><div class="hint">Off by default. When on, Mo Time counts visible time per site category and per hour on this computer, to show where time goes and your peak hours. It stores totals only: no page content, no full addresses, no browser history, no cookies. It does not use Chrome's history.</div></div>
+        <label class="switch"><input type="checkbox" id="auditEnabled" aria-label="Local usage summary"><span></span></label>
+      </div>
+      <div id="auditBody"></div>
+      <div class="chat-row"><button class="btn ghost small" id="exportUsage">Export data</button><button class="btn ghost small" id="deleteUsage">Delete usage data</button></div>
+    </section>
+
+    <section class="card group" aria-labelledby="h-look">
+      <h2 id="h-look">Appearance</h2>
+      <div class="seg" role="group" aria-labelledby="h-look" id="appearanceSeg">
+        <button data-appearance="system" aria-pressed="false">System</button>
+        <button data-appearance="light" aria-pressed="false">Light</button>
+        <button data-appearance="dark" aria-pressed="false">Dark</button>
+      </div>
+    </section>
+
+    <section class="card group" aria-labelledby="h-progress">
+      <h2 id="h-progress">Progress</h2>
+      <div class="stats" id="stats"></div>
+      <p class="small muted">Game coins are points inside Mo Time. They are not real money.</p>
+      <button class="btn ghost small" id="resetStats">Reset progress</button>
+    </section>
+
+    <section class="card group" aria-labelledby="h-privacy">
+      <h2 id="h-privacy">Privacy</h2>
+      <p class="small muted">Everything stays on this computer. Mo Time makes no network requests and has no account. It stores your settings, focus sessions, and game progress, plus cash stack totals: finished focus minutes, and the total seconds and number of times a blocked screen was shown. It does not record which pages you visit or keep a history. If you turn on the daily time limit or the usage summary, Mo Time also counts visible time per site category (and per hour for the summary) as local totals only. Those counters are separate from the usage summary switch. If you allow the companion on other websites, Mo Time only draws the companion there and still does not read or record those pages.</p>
+    </section>
+
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+  </main>
+  <script src="rules.js"></script>
+  <script src="art.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

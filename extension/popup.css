@@ -1,0 +1,71 @@
+.popup { width: 360px; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 0; }
+.top-right { display: flex; align-items: center; gap: 8px; }
+.streak { font-size: 12px; font-weight: 600; color: var(--gold); display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.streak:empty { display: none; }
+.icon-btn { appearance: none; border: 0; background: transparent; color: var(--text-2); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.block { padding: 14px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.mode-desc { margin: 10px 2px 0; min-height: 32px; }
+.focus-body { display: flex; gap: 14px; align-items: center; }
+.focus-art { width: 96px; height: 96px; flex: none; border-radius: 20px; background: var(--surface-2); display: grid; place-items: center; overflow: hidden; }
+.focus-art svg { width: 92px; height: 92px; }
+.focus-info { flex: 1; min-width: 0; }
+.focus-time { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.durations { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px; }
+.durations .chip { padding: 5px 0; text-align: center; }
+.focus-actions { display: flex; gap: 8px; margin-top: 14px; }
+.focus-actions .btn { flex: 1; }
+.notice { margin: 8px 2px 0; }
+.notice:empty { display: none; }
+.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.theme { appearance: none; border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 6px 4px 5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease; }
+.theme:hover { transform: translateY(-1px); }
+.theme[aria-checked="true"] { border-color: var(--gold); box-shadow: 0 0 0 1.5px var(--gold); background: var(--surface-solid); }
+.theme .t-art { width: 52px; height: 52px; }
+.theme .t-name { font-size: 10.5px; color: var(--text-2); white-space: nowrap; }
+.theme[aria-checked="true"] .t-name { color: var(--text); font-weight: 500; }
+.foot { text-align: center; padding: 2px 0 0; font-size: 11px; }
+.mt-wobble { animation: wobble 1.6s ease-in-out infinite; transform-origin: 60px 104px; }
+@keyframes wobble { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-3deg) } 75% { transform: rotate(3deg) } }
+.mt-coin { animation: drop 2.4s ease-in infinite; }
+@keyframes drop { 0% { transform: translateY(-8px); opacity: 0 } 20% { opacity: 1 } 70% { transform: translateY(26px); opacity: 1 } 100% { transform: translateY(34px); opacity: 0 } }
+.focus-art svg.mt-art-vault { width: 96px; height: 96px; }
+
+/* Popup cards are opaque: the popup has nothing behind it to blur. */
+.popup .card { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.float-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; }
+.float-row .label { font-size: 13px; font-weight: 600; }
+.float-row .hint { margin-top: 1px; }
+.allsites { width: 100%; font-size: 13px; }
+
+.float-opts { padding: 10px 14px; }
+.float-opts summary { cursor: pointer; font-size: 13px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.float-opts summary::-webkit-details-marker { display: none; }
+.float-opts summary::after { content: "\203A"; font-size: 18px; color: var(--text-2); transition: transform .2s ease; }
+.float-opts[open] summary::after { transform: rotate(90deg); }
+.fo-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: 10px 0 6px; }
+.fo-seg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: var(--surface-2); }
+.fo-seg button { appearance: none; border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 11px; padding: 6px 2px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+.fo-seg button[aria-pressed="true"] { background: var(--surface-solid, #fff); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.fo-themes .t-art { width: 40px; height: 40px; }
+.fo-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.pos-grid.fo-pos { display: grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 24px); gap: 5px; padding: 6px; border-radius: 12px; border: 1px solid var(--line); width: max-content; background: var(--surface-2); }
+.fo-pos button { border: 1px solid rgba(127,127,127,0.35); border-radius: 7px; background: var(--surface-solid, #fff); cursor: pointer; padding: 0; }
+.fo-pos button[aria-pressed="true"] { background: #d9b36c; border-color: #c49a4e; }
+.fo-pos .pos-mid { display: grid; place-items: center; font-size: 9px; color: var(--text-2); }
+.link-btn { appearance: none; border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; padding: 4px 0; }
+
+/* v2.1.2 sites, Facebook options, and check-in in the toolbar dropdown */
+.site-opts .site-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.site-opts .site-row:last-child { border-bottom: 0; }
+.site-opts .site-row .label { font-size: 13px; font-weight: 500; }
+.site-opts .sub { padding-left: 14px; }
+.site-opts .switch { transform: scale(.85); transform-origin: right center; }
+.fb-note { margin: 8px 0 0; }
+.ci-seg { grid-template-columns: repeat(7, 1fr); }
+.scope-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 12px; background: var(--surface-2); margin: 4px 0 6px 14px; }
+.scope-seg button { appearance: none; border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 11.5px; padding: 6px 4px; border-radius: 9px; cursor: pointer; }
+.scope-seg button[aria-pressed="true"] { background: var(--surface-solid, #fff); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.scope-seg button:disabled, .site-opts input:disabled + span { opacity: .5; }

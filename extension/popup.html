@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mo Time</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup" id="app" aria-label="Mo Time">
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="mtLogoG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3ee0a1"/><stop offset="1" stop-color="#e6c27a"/></linearGradient></defs><circle cx="14" cy="14" r="10" fill="none" stroke="#f5f5f7" stroke-opacity="0.92" stroke-width="1.8"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(0 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(30 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(60 14 14)"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(90 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(120 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(150 14 14)"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(180 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(210 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(240 14 14)"/><line x1="14" y1="6.1" x2="14" y2="7.3" stroke="#f5f5f7" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" transform="rotate(270 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(300 14 14)"/><line x1="14" y1="6.1" x2="14" y2="6.9" stroke="#f5f5f7" stroke-opacity="0.45" stroke-width="0.6" stroke-linecap="round" transform="rotate(330 14 14)"/><polyline points="8.4,19.6 11.6,16.4 14.4,18 19.4,12.6" fill="none" stroke="url(#mtLogoG)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16.6,12.4 19.6,12.3 19.5,15.3" fill="none" stroke="url(#mtLogoG)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="12" r="1.35" fill="#f5f5f7"/></svg></span>
+        <span class="name">Mo Time</span>
+      </div>
+      <div class="top-right">
+        <span class="streak" id="streak" title="Daily streak"></span>
+        <button class="icon-btn" id="openSettings" aria-label="Open Mo Time settings" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="card block float-row top-float" aria-labelledby="floatLabel">
+      <div>
+        <div class="label" id="floatLabel">Floating object</div>
+        <div class="hint small muted">On or off, one click.</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="floaterEnabled" aria-label="Show floating object"><span></span></label>
+    </section>
+
+    <details class="card block float-opts" id="floatOpts">
+      <summary>Floating object options</summary>
+      <div class="fo-label">Show on the object</div>
+      <div class="fo-seg" id="foDisplay" role="group" aria-label="Text shown on the floating object">
+        <button data-display="number">Money</button>
+        <button data-display="goal">Goal %</button>
+        <button data-display="both">Both</button>
+        <button data-display="time">Focus time</button>
+        <button data-display="hidden">Hide text</button>
+      </div>
+      <div class="fo-label">Object</div>
+      <div class="themes fo-themes" id="foThemes" role="radiogroup" aria-label="Floating object"></div>
+      <div class="fo-row">
+        <div>
+          <div class="fo-label">Position</div>
+          <div class="pos-grid fo-pos" id="foPos" role="group" aria-label="Floating object position">
+            <button data-anchor="top-left" aria-label="Top left corner" title="Top left corner"></button>
+            <button data-anchor="top" aria-label="Top edge" title="Top edge"></button>
+            <button data-anchor="top-right" aria-label="Top right corner" title="Top right corner"></button>
+            <button data-anchor="left" aria-label="Left edge" title="Left edge"></button>
+            <span class="pos-mid" aria-hidden="true">drag</span>
+            <button data-anchor="right" aria-label="Right edge" title="Right edge"></button>
+            <button data-anchor="bottom-left" aria-label="Bottom left corner" title="Bottom left corner"></button>
+            <button data-anchor="bottom" aria-label="Bottom edge" title="Bottom edge"></button>
+            <button data-anchor="bottom-right" aria-label="Bottom right corner" title="Bottom right corner"></button>
+          </div>
+        </div>
+        <button class="link-btn" id="foAllSettings">All settings</button>
+      </div>
+    </details>
+
+    <section class="card block" aria-labelledby="modeLabel">
+      <div class="section-head"><span class="eyebrow" id="modeLabel">Mode</span><span class="small muted" id="modeSource"></span></div>
+      <div class="seg" role="group" aria-labelledby="modeLabel" id="modeSeg">
+        <button data-mode="off" aria-pressed="false">Off</button>
+        <button data-mode="posting" aria-pressed="false">Posting</button>
+        <button data-mode="business" aria-pressed="false">Business</button>
+      </div>
+      <p class="small muted mode-desc" id="modeDesc"></p>
+    </section>
+
+    <details class="card block float-opts site-opts" id="siteOpts">
+      <summary>Sites and Facebook options</summary>
+      <div id="siteSwitches"></div>
+      <div class="fo-label">Facebook</div>
+      <div id="fbOpts"></div>
+      <p class="small muted fb-note">In Posting mode, Facebook posting, Meta Business Suite, and login stay open, and the feed stays hidden behind the post composer. Business mode keeps Facebook closed except the options turned on here. Off blocks nothing.</p>
+    </details>
+
+    <details class="card block float-opts site-opts" id="checkinOpts">
+      <summary>Distraction check-in</summary>
+      <div class="site-row">
+        <div><div class="label">Ask "Getting distracted?"</div><div class="hint small muted">After a few minutes on a distracting site that isn't blocked.</div></div>
+        <label class="switch"><input type="checkbox" id="checkinEnabled" aria-label="Distraction check-in"><span></span></label>
+      </div>
+      <div class="fo-label">Ask after</div>
+      <div class="fo-seg ci-seg" id="checkinMinutes" role="group" aria-label="Minutes before the check-in asks"></div>
+    </details>
+
+    <section class="card block focus" aria-labelledby="focusLabel">
+      <div class="section-head"><span class="eyebrow" id="focusLabel">Focus session</span><span class="small muted" id="coins"></span></div>
+      <div class="focus-body">
+        <div class="focus-art" id="focusArt" aria-hidden="true"></div>
+        <div class="focus-info">
+          <div class="focus-time" id="focusTime">25:00</div>
+          <div class="small muted" id="focusStage">Choose a length, then start.</div>
+          <div class="durations" id="durations" role="group" aria-label="Session length"></div>
+        </div>
+      </div>
+      <div class="focus-actions">
+        <button class="btn" id="startBtn">Start focus</button>
+        <button class="btn ghost" id="endBtn" hidden>End early</button>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card block" aria-labelledby="compLabel">
+      <div class="section-head"><span class="eyebrow" id="compLabel">Companion</span><span class="small muted">All included</span></div>
+      <div class="themes" id="themes" role="radiogroup" aria-labelledby="compLabel"></div>
+    </section>
+
+    <p class="foot small muted" id="cashLine" hidden></p>
+    <footer class="foot small muted">Stored only on this computer. No account, no network. Counts blocked-screen time only as local totals.</footer>
+  </main>
+  <script src="rules.js"></script>
+  <script src="art.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
